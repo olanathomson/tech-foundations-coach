@@ -38,6 +38,9 @@
          unit, a value the property does not accept, a border with no border-style, color used for a background,
          image size, Flexbox properties without display: flex, Flexbox child properties without a flex
          container, wrapping, justify-content and align-items mixed up, and planning for the two style projects.
+  FIX 16 Changes from the November 2026 student pilot (6 responses). With no code pasted, the Coach now asks for
+         the code before it coaches. The generic ladder gives concrete checks in place of open questions, and
+         the list nudge and two Lesson 11 class prompts use plainer wording.
   FIX 9  Clipboard: no code in this file writes to the clipboard; the behaviour comes from the
          Google Sites embed wrapper, so no change is needed here.
 -->
@@ -457,10 +460,10 @@ window.TFC_PATHWAYS = {
   unclassified: {
     label: "Unclassified barrier",
     levels: [
-      "What did you expect your code to do?",
-      "What happened instead?",
-      "What is the smallest section of code connected to that difference?",
-      "Try one small change that would test your idea, then tell me what changed."
+      "Find the line of code you changed last. What did you want that line to do?",
+      "Check the basics near that line. Is every tag you opened also closed? Does every CSS rule have { and }, with a semicolon at the end of each line?",
+      "If you used a class, check that the name in your HTML matches your CSS letter for letter, and that the CSS has a dot before the name.",
+      "Change one small thing, press Run in Web Lab, and tell me what changed. If nothing changed, undo it and try the next idea."
     ],
     verify: "Describe one small test you could run to narrow the problem down.",
     check: (answer) => answer.trim().length > 12
@@ -555,7 +558,7 @@ window.TFC_PATHWAYS = {
 
   function create(context) {
     let stage = 'diagnose', phase = 'coaching', level = 1, clarification = 0;
-    let prompt = `What do you think the selector ${context.tag} tells the browser to select?`;
+    let prompt = `Your CSS rule starts with ${context.tag}. Which elements on your page will that rule change?`;
     let choices = [], feedback = '', outcome = 'Exploring class selectors', verification = 'Not attempted';
     let reportedFixed = false, errors = 0, checkTarget = context.target === 'featured' ? 'spotlight' : 'featured';
     const evidence = [], attempts = [];
@@ -1054,7 +1057,7 @@ window.TFC_PATHWAYS = {
       tags:{q:`What should the name in a closing tag match?`,options:[option('correct','The opening tag for that element'),option('wrong','The next element on the page'),option('unsure','I’m not sure')],accepted:{'opening tag':'correct','the opening tag':'correct'},nudge:'Find where this one element begins and ends. Are the tag names the same?',scaffold:'The closing tag has a slash and the same name as its opening tag.',explicit:'For example: <h2>Club news</h2>. Keep the name and heading number the same in both tags.',action:'Check one opening and closing pair in your snippet. Try the matching pair in Web Lab and compare the preview.'},
       body:{q:'Where does the main visible content belong in an HTML page?',options:[option('correct','Inside <body>'),option('wrong','Inside <head>'),option('unsure','I’m not sure')],accepted:{'body':'correct','<body>':'correct','in the body':'correct'},nudge:'head stores information about the page. Which section holds the page’s main content?',nudgeOptions:[option('wrong','<head>'),option('correct','<body>'),option('unsure','I’m not sure')],scaffold:'Put visible headings, paragraphs, and lists inside body. head is for information about the page.',explicit:'Check that the content is between <body> and </body> in your full file.',action:'Find the body section in your full HTML. Place one content element there and check Web Lab’s preview.'},
       paragraphs:{q:'Does pressing Enter in the HTML editor always create a new paragraph in the preview?',options:[option('wrong','Yes'),option('correct','No'),option('unsure','I’m not sure')],accepted:{'no':'correct','paragraph tags':'correct','p tags':'correct','<p>':'correct','p':'correct','p element':'correct','the p element':'correct'},nudge:'The editor’s lines help you read the code. Which HTML element tells the browser that something is a paragraph?',nudgeOptions:[option('wrong','The h1 element'),option('correct','The p element'),option('unsure','I’m not sure')],scaffold:'Ordinary source line breaks do not create paragraph elements. A p element identifies one paragraph.',explicit:'A short example is <p>Club news.</p>. A second paragraph needs its own element.',action:'Mark one paragraph with a matching p tag pair, then add a separate paragraph and compare the preview.'},
-      list_type:{q:'Does the order of these items matter, such as steps in instructions?',options:[option('ordered','Yes — the sequence matters'),option('unordered','No — I want a set of items'),option('unsure','I’m not sure')],accepted:{'yes':'ordered','numbered':'ordered','steps':'ordered','no':'unordered','bullets':'unordered','bullet points':'unordered'},nudge:'Think about whether moving an item would change the meaning. Would numbers help the reader follow a sequence?',scaffold:'ol groups an ordered list; ul groups an unordered list. Each item is still an li element.',explicit:'The outer ol or ul chooses the list type. Put an li element around each item, and close the outer list after the items.',action:'Choose the list container for the meaning you want. Test it with two li items in Web Lab.'},
+      list_type:{q:'Does the order of these items matter, such as steps in instructions?',options:[option('ordered','Yes — the sequence matters'),option('unordered','No — I want a set of items'),option('unsure','I’m not sure')],accepted:{'yes':'ordered','numbered':'ordered','steps':'ordered','no':'unordered','bullets':'unordered','bullet points':'unordered'},nudge:'If you swapped two items, would the list still make sense? When the order matters, like steps in a recipe, the list needs numbers.',scaffold:'ol groups an ordered list; ul groups an unordered list. Each item is still an li element.',explicit:'The outer ol or ul chooses the list type. Put an li element around each item, and close the outer list after the items.',action:'Choose the list container for the meaning you want. Test it with two li items in Web Lab.'},
       list_items:{q:'What is the job of an li element inside a list?',options:[option('correct','It marks one list item'),option('wrong','It replaces the whole list container'),option('unsure','I’m not sure')],accepted:{'a list item':'correct','one list item':'correct','list item':'correct','li':'correct','<li>':'correct'},nudge:'A list has a container and individual items. Which tag belongs around each item?',nudgeOptions:[option('wrong','<ul>'),option('correct','<li>'),option('unsure','I’m not sure')],scaffold:'ul or ol holds the list. Each item goes inside an li element. A short pasted snippet might leave out the outer container, so check the full HTML too.',explicit:'One item looks like <li>Notebook</li>. Put items inside the appropriate ul or ol container.',action:'Check the container and one item in your full page. Add or repair one li pair and look at the preview.'},
       list_nesting:{q:'Inside a list, which element should finish first: the current item or the whole list?',options:[option('correct','The current li item'),option('wrong','The whole ul or ol list'),option('unsure','I’m not sure')],accepted:{'li':'correct','</li>':'correct','the item':'correct','the current item':'correct'},nudge:'The item is inside the list. Think about closing the inner element before its container.',scaffold:'Finish the last li item before closing the ul or ol container. Indentation helps people see that relationship; it does not create the relationship by itself.',explicit:'The end of one unordered list can look like </li></ul>. Follow the open tags in your own snippet.',action:'Trace one list from its opening container through the items to its closing container. Check the tag order and test one change.'},
       planning:{q:'Before coding the whole page, what is the first thing to decide?',options:[option('correct','Who the page is for and what they need'),option('wrong','How many tags I can use'),option('unsure','I’m not sure')],accepted:{'the user':'correct','user needs':'correct','who it is for':'correct'},nudge:'Look at the user description in your project guide. What information is this person looking for?',scaffold:'Choose one user need, sketch a small section, and decide whether its content is a heading, paragraph, or list.',explicit:'Build one section first: a useful title and a small piece of relevant content. Use your assigned project guide and rubric rather than trying to build the entire page at once.',action:'Pick one need from the project guide. Sketch and build just one section that addresses it, then check it against that need. I won’t assess the whole project from this snippet.'},
@@ -1445,7 +1448,7 @@ window.TFC_PATHWAYS = {
     }),
     class_dot: f => ({
       label:'Selecting a class',
-      q:`Your CSS selector on line ${f.line} is ${f.name}. What kind of thing is ${f.name} in your HTML?`,
+      q:`Your CSS on line ${f.line} uses ${f.name}. Is ${f.name} a tag, like p or h1, or a class name you made up?`,
       options:[option('correct', 'A class name'), option('wrong', 'A tag name'), option('unsure', 'I’m not sure')], accepted:{'class':'correct', 'a class':'correct', 'class name':'correct', 'a class name':'correct'},
       nudge:'CSS reads a plain word as a tag name. What does a selector need so that CSS looks for a class instead?',
       nudgeOptions:[option('wrong', 'Quotation marks around the name'), option('correct', 'A dot before the name'), option('other', 'A # before the name'), option('unsure', 'I’m not sure')],
@@ -1838,8 +1841,12 @@ window.TFC_PATHWAYS = {
       return {session, pathwayKey, source};
     }
     const finding = window.TFC_LINT_COACH.inspect(input, {lessonTopic:lessonContext?.topic || '', hasSize:Boolean(sizeContext)});
-    if (finding) return {session:window.TFC_LINT_COACH.create(finding, () => keyword().session), pathwayKey:'unclassified', source:'code-check', topic:finding.topic};
-    return keyword();
+    if (finding) return {session:window.TFC_LINT_COACH.create(finding, () => keyword().session), pathwayKey:'unclassified', source:'code-check', topic:finding.topic, noCode:false};
+    const result = keyword();
+    // Pilot feedback: with no code pasted, the Coach can only guess from the description. Ask for the code first.
+    // A student planning a page has no code yet, so the request does not apply.
+    result.noCode = lessonContext?.topic !== 'planning' && !/</.test(html || '') && !(css || '').trim();
+    return result;
   }
   window.TFC_ROUTER = {classify, route};
 })();
@@ -1994,7 +2001,8 @@ window.TFC_PATHWAYS = {
     $('sumHypothesis').textContent = coachingSession ? coachingSession.view().pathLabel || 'Class selectors — working hypothesis' : pathways[pathwayKey].label;
     $('sumVerification').textContent = 'Not attempted'; $('sumStatus').textContent = 'Diagnosing';
     $('responseArea').classList.remove('hidden');
-    addMessage('coach', 'Let’s look at your thinking before changing the code.');
+    if (routed.noCode) addMessage('coach', 'I can’t see any HTML or CSS yet, so I can’t check your code for mistakes. Press “View my code”, paste the part you’re stuck on, and press “Restart with these edits”. If you can’t find it, answer my questions below instead.');
+    else addMessage('coach', 'Let’s look at your thinking before changing the code.');
     document.dispatchEvent(new CustomEvent('tfc:started'));
     if (coachingSession) renderSession(coachingSession.view(), true); else askCurrentLevel();
     $('studentResponse').focus({preventScroll:true});

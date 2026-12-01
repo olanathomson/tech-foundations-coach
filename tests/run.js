@@ -40,6 +40,8 @@ for (const item of require('./cases.json')) {
   const label = result.session ? result.session.view().pathLabel || 'Class selectors' : result.pathwayKey;
   const got = `${result.source}:${result.topic || label}`;
   check(`[L${item.lesson}] ${item.name}`, got.startsWith(item.expect), `expected ${item.expect}, got ${got}`);
+  // Pilot feedback: the Coach asks for code whenever none was pasted, and only then.
+  check(`[L${item.lesson}] ${item.name} (asks for code: ${Boolean(item.noCode)})`, result.noCode === Boolean(item.noCode));
 }
 
 // 2. Ladder: "Still stuck" withholds the explicit fix until level 4, then hands off to the teacher.
