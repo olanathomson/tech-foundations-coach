@@ -283,7 +283,8 @@
   "actual": "idk it doesnt work",
   "html": "",
   "css": "",
-  "expect": "scripted:unclassified"
+  "expect": "scripted:unclassified",
+  "noCode": true
  },
  {
   "lesson": "11",
@@ -616,5 +617,27 @@
   "html": "<h1>Pets</h1>",
   "css": "h1 {\n  color: blue;\n}",
   "expect": "code-check:style_planning"
+ },
+ {
+  "lesson": "11",
+  "name": "Pilot: nothing happened, no code pasted",
+  "cause": "no code pasted",
+  "goal": "make my class change the colour",
+  "actual": "nothing happened, the code dosent work",
+  "html": "",
+  "css": "",
+  "expect": "lesson:CSS text properties",
+  "noCode": true
+ },
+ {
+  "lesson": "2",
+  "name": "Sample text left in the HTML box",
+  "cause": "no code pasted",
+  "goal": "fix my page",
+  "actual": "it doesnt work",
+  "html": "Welcome to our school garden.\nWe grow flowers and vegetables.",
+  "css": "",
+  "expect": "lesson:Narrowing an HTML problem",
+  "noCode": true
  }
 ]
