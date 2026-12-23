@@ -25,3 +25,9 @@ node tests/run.js
 ```
 
 The tests load the scripts straight from `index.html` and run 30 realistic student problems through the router, then check the support ladder, the transfer check, and the handling of a rejected hypothesis. Add a case to `tests/cases.json` whenever a real student problem reaches the wrong pathway.
+
+## Credits
+
+The Define, Prepare, Try, Reflect steps come from the Problem Solving Process by [CodeAI (formerly Code.org)](https://code.org), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The steps have been adapted for this Coach, and the coaching questions were created for it. The Coach supports students working through CodeAI's Web Development unit.
+
+Tech Foundations Coach is an independent project by Olana Thomson. It is not affiliated with or endorsed by CodeAI.
